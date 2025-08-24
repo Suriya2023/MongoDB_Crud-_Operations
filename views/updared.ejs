@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Form</title>
+    <link rel="stylesheet" href="/style/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-zinc-900 text-white min-h-screen flex flex-col">
+
+    <header class="w-full bg-zinc-800 shadow-md p-5 flex justify-between items-center">
+        <h1 class="text-xl md:text-2xl font-semibold tracking-wide">User Management</h1>
+        <a href="/Show"
+            class="px-5 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm md:text-base shadow transition">
+            Go To Show Page
+        </a>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center px-4 py-8">
+        <div class="bg-zinc-800 shadow-xl rounded-2xl p-6 sm:p-8 w-full max-w-lg">
+            <h2 class="text-2xl font-bold mb-5 text-center tracking-tight">Create New User</h2>
+
+            <form action="/update/<%= DeletedUser._id %>" method="post" class="space-y-5">
+                <div>
+                    <label for="name" class="block mb-2 text-sm font-medium text-zinc-300">Name</label>
+                    <input type="text" value="<%= DeletedUser.name %>" name="name" id="name" required
+                        class="bg-zinc-700 border border-zinc-600 text-white text-sm rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 block w-full p-3"
+                        placeholder="Enter your name">
+                </div>
+
+                <div>
+                    <label for="email" class="block mb-2 text-sm font-medium text-zinc-300">Email</label>
+                    <input type="email" value=" <%= DeletedUser.email %>" name="email" id="email" required
+                        class="bg-zinc-700 border border-zinc-600 text-white text-sm rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 block w-full p-3"
+                        placeholder="Enter your email">
+                </div>
+
+                <div>
+                    <label for="image" class="block mb-2 text-sm font-medium text-zinc-300">Profile Image URL</label>
+                    <input type="text" value=" <%= DeletedUser.image %> " name="image" id="image"
+                        class="bg-zinc-700 border border-zinc-600 text-white text-sm rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 block w-full p-3"
+                        placeholder="Enter image link">
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-4 rounded-lg transition duration-200 shadow-lg">
+                    Update User
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="w-full bg-zinc-800 py-4 text-center text-sm text-zinc-400">
+        © 2025 User Management | Built with ❤️ using TailwindCSS
+    </footer>
+
+    <script src="/javascript/javaScript.js"></script>
+</body>
+
+</html>
